@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>大昊剪辑 · Bloom Vision UI</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="app-shell" id="appShell">
+    <section class="screen" id="screen">
+      <video id="bloomVideo" class="bg-video" src="public/dahao-bloom.mp4" autoplay muted loop playsinline></video>
+
+      <div class="cinema-grade"></div>
+      <div class="vignette"></div>
+      <div class="grid-layer"></div>
+      <div class="scanline"></div>
+      <div class="particles" aria-hidden="true">
+        <span style="--x:8%;--y:18%;--d:0s;--s:3px"></span>
+        <span style="--x:18%;--y:72%;--d:1.7s;--s:2px"></span>
+        <span style="--x:31%;--y:12%;--d:.8s;--s:2px"></span>
+        <span style="--x:48%;--y:86%;--d:2.6s;--s:4px"></span>
+        <span style="--x:62%;--y:20%;--d:1.2s;--s:2px"></span>
+        <span style="--x:76%;--y:64%;--d:3.1s;--s:3px"></span>
+        <span style="--x:91%;--y:28%;--d:2.2s;--s:2px"></span>
+        <span style="--x:84%;--y:82%;--d:.4s;--s:3px"></span>
+      </div>
+
+      <button class="audio-gate hud-panel" id="audioGate" type="button" aria-label="开启视频原声">
+        <span class="audio-gate__halo"></span>
+        <span class="audio-gate__icon">♪</span>
+        <span class="audio-gate__text">点击开启视频BGM</span>
+      </button>
+
+      <header class="top-bar hud-panel">
+        <div class="brand-block">
+          <div class="brand-mark">D</div>
+          <div>
+            <div class="brand-title">DAHAO VISION</div>
+            <div class="brand-sub">AI BLOOM INTERFACE</div>
+          </div>
+        </div>
+        <div class="system-status">
+          <span class="status-dot"></span>
+          <span>REALTIME RENDER</span>
+          <strong id="clock">00:00</strong>
+        </div>
+        <div class="top-actions">
+          <button class="icon-pill" id="audioBtn" type="button">AUDIO OFF</button>
+          <button class="icon-pill" id="toggleUiBtn" type="button">UI</button>
+          <button class="icon-pill" id="fullscreenBtn" type="button">FULL</button>
+        </div>
+      </header>
+
+      <aside class="left-dock">
+        <div class="vertical-chip">大昊剪辑</div>
+        <div class="signal-stack hud-panel">
+          <span></span><span></span><span></span><span></span><span></span>
+        </div>
+      </aside>
+
+      <aside class="right-dock hud-panel">
+        <div class="dock-title">VISUAL CORE</div>
+        <div class="metric-row">
+          <span>Bloom</span>
+          <div class="meter"><i style="width: 92%"></i></div>
+          <b>92</b>
+        </div>
+        <div class="metric-row">
+          <span>Glow</span>
+          <div class="meter"><i style="width: 78%"></i></div>
+          <b>78</b>
+        </div>
+        <div class="metric-row">
+          <span>Depth</span>
+          <div class="meter"><i style="width: 86%"></i></div>
+          <b>86</b>
+        </div>
+        <div class="ring-wrap">
+          <div class="ring"></div>
+          <div class="ring-copy"></div>
+          <div class="ring-label">FOCUS<br><strong>LOCKED</strong></div>
+        </div>
+      </aside>
+
+      <section class="hero-caption">
+        <div class="eyebrow">CINEMATIC BLOOM THEME</div>
+        <h1>FLOWER UI SYSTEM</h1>
+        <p>深蓝黑车机级视觉界面 · 花朵动态视频驱动 · 酷炫HUD叠加</p>
+      </section>
+
+      <footer class="bottom-console hud-panel">
+        <div class="track-info">
+          <div class="cover-pulse"></div>
+          <div>
+            <div class="track-name">Dahao Bloom Cut</div>
+            <div class="track-meta">Dynamic Web UI · 2560×1440 · 30FPS</div>
+          </div>
+        </div>
+        <div class="transport">
+          <button id="playBtn" class="play-btn" type="button" aria-label="播放暂停">
+            <span></span>
+          </button>
+          <div class="timeline">
+            <div class="time-row"><span id="currentTime">00:00</span><span id="duration">00:00</span></div>
+            <div class="bar"><i id="progressBar"></i></div>
+          </div>
+        </div>
+        <div class="mode-tabs">
+          <span class="active">BLOOM</span>
+          <span>HUD</span>
+          <span>PRO</span>
+        </div>
+      </footer>
+    </section>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>
